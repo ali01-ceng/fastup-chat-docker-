@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: fastup_backend
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./backend:/app
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend/chat-frontend
+    container_name: fastup_frontend
+
+    volumes:
+      - ./frontend/chat-frontend:/app
+    restart: unless-stopped
